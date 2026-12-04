@@ -55,7 +55,7 @@ window.SITE_CONFIG = {
 
   // Liczby pod hero. Strona sama je skróci (3749 -> 3,7K+) i zaokrągla w dół.
   // "source" mówi, skąd brać świeżą wartość: dane z TikToka odświeżają się same
-  // (patrz README). "value" to zapas, gdyby danych z TikToka akurat nie było.
+  // (patrz docs/szczegoly.md). "value" to zapas, gdyby danych z TikToka akurat nie było.
   // "weekViews" to suma wyświetleń klipów opublikowanych w ostatnich 7 dniach (wszystkie padły w tym tygodniu,
   // więc to uczciwe minimum). "hideBelow" chowa liczbę, gdy jest mniejsza (np. tydzień bez nowych klipów).
   stats: [
@@ -67,7 +67,7 @@ window.SITE_CONFIG = {
 
   // Świeże dane z TikToka przy każdym wejściu na stronę: nowy klip, opis i liczby widać od razu, bez czekania
   // na publikację. To adres Workera z Cloudflare (tego samego co panel admina) plus /live.
-  // Puste "" wyłącza tę funkcję: strona pokazuje wtedy dane z ostatniej publikacji (patrz README).
+  // Puste "" wyłącza tę funkcję: strona pokazuje wtedy dane z ostatniej publikacji (patrz docs/szczegoly.md).
   liveApi: "https://369-panel.369shoter.workers.dev/live",
 
   // Dopisek "+287 w tym tygodniu" pod liczbą obserwujących (przyrost z ostatnich 7 dni). false wyłącza.
