@@ -71,8 +71,7 @@ uwzględniać w rankingu.
 
 Strona potrafi liczyć odwiedziny i kliknięcia (TikTok, Instagram, YouTube, Discord, poszczególne
 filmy, blok z tsxnine.pl) przez GoatCounter: darmowe, anonimowe, bez ciasteczek, więc nie potrzeba
-banera zgód. Jest włączone dla konta `369shoter` (`analytics.goatcounter` w `js/config.js`, można je
-też zmienić w panelu admina; puste pole wyłącza statystyki).
+banera zgód. Jest włączone dla konta `369shoter` (`analytics.goatcounter` w `js/config.js`; puste pole wyłącza statystyki).
 
 Wyniki oglądasz na https://369shoter.goatcounter.com. Kliknięcia to ścieżki zaczynające się od
 `klik/` (linki i przyciski) oraz `film/` (poszczególne filmy). Część osób z blokerem reklam nie
@@ -91,10 +90,10 @@ W odtwarzaczu jest przycisk **Kopiuj link** (ikona z kopiowaniem obok „Otwórz
 Skopiowany adres to zwykle `https://369shoter.github.io/k/NUMER_FILMU/`. Wklejony na Discordzie, w Messengerze itp.
 pokazuje **okładkę i tytuł właśnie tego klipu** (obraz 1200x630 z okładką, tytułem i liczbą wyświetleń), a kliknięty
 przenosi od razu na stronę z otwartym filmem (`https://369shoter.github.io/?film=NUMER_FILMU`). Możesz też sam wpisać
-`?film=NUMER` na końcu adresu strony: tak otwiera się dowolny film, także spoza list (ukryte w panelu się nie otwierają).
+`?film=NUMER` na końcu adresu strony: tak otwiera się dowolny film, także spoza list (ukryte się nie otwierają).
 
 - **Strony `/k/NUMER/`:** `scripts/make_share_pages.py` robi je przy każdej publikacji dla wszystkich filmów z `data/tiktok.js`
-  (bez ukrytych w panelu), razem z obrazami `assets/og/NUMER.jpg` z `scripts/make_previews.py`. Nie ma ich w repozytorium,
+  (bez ukrytych), razem z obrazami `assets/og/NUMER.jpg` z `scripts/make_previews.py`. Nie ma ich w repozytorium,
   powstają tylko w publikowanej stronie. Działają bez Workera.
 - **Świeżo dodany film** nie ma jeszcze takiej strony (powstanie przy najbliższej publikacji). Dla niego przycisk kopiuje adres
   Workera (`https://TWOJ-WORKER.workers.dev/k/NUMER`), który robi ten sam podgląd na żywo i też przenosi na film. Gdyby ktoś
@@ -112,7 +111,7 @@ kanoniczny, dane strukturalne (`ProfilePage` z linkami do TikToka, Instagrama i 
 
 Przy każdej publikacji `scripts/inject_seo.py` dopisuje też do strony opis filmów w formacie schema.org
 (`VideoObject`: tytuł, okładka, data dodania, liczba wyświetleń, link do TikToka), w miejsce znacznika
-`<!--VIDEO_LD-->` w `index.html`. Pomijane są filmy ukryte w panelu i takie, które nie mają okładki. To pomaga
+`<!--VIDEO_LD-->` w `index.html`. Pomijane są filmy ukryte i takie, które nie mają okładki. To pomaga
 Google zrozumieć, co jest na stronie, ale **nie gwarantuje** wyników z filmami: Google pokazuje je zwykle tylko
 dla stron, na których film jest główną treścią. Sprawdzisz, co Google widzi, w Search Console (raport „Filmy”)
 albo w https://search.google.com/test/rich-results. Podgląd linku (Discord, Messenger) bierze obraz z
@@ -125,45 +124,6 @@ Jednorazowo trzeba potwierdzić własność strony w Google Search Console:
 2. Wybierz weryfikację **plikiem HTML**, pobierz plik `googleXXXXXXXX.html` i wrzuć go do głównego
    folderu repozytorium (workflow sam go opublikuje), potem kliknij „Zweryfikuj”.
 3. W zakładce „Mapy witryn” dodaj `sitemap.xml`.
-
-## Panel admina (`/admin/`)
-
-Adres: `https://369shoter.github.io/admin/`. Pozwala zmienić bez grzebania w kodzie: nazwę GoatCounter,
-nick i zaproszenie na Discorda, e-mail, blok z tsxnine.pl, tryb otwierania filmów, liczbę filmów,
-dodać starsze filmy (samym linkiem) i ukryć wybrane filmy. Zapis publikuje stronę w 1-2 minuty.
-
-Po zalogowaniu panel pokazuje też **statystyki odwiedzin** (odwiedzający, dzienny wykres, kliknięcia w linki i filmy,
-źródła, kraje, urządzenia; 7 / 30 / 90 dni). Dane pobiera z GoatCountera Worker, a klucz (token *Read statistics*
-z menu użytkownika w GoatCounter -> API, sekret `GOATCOUNTER_TOKEN` w Cloudflare) nie trafia do przeglądarki. Jak to włączyć: krok 8 w [`worker/README.md`](../worker/README.md).
-
-Kolejna karta to **Obserwujący**: wykres liczby obserwujących i polubień w czasie (7 / 30 / 90 dni), z przyrostem
-w wybranym okresie, dymkiem po najechaniu lub stuknięciu (na klawiaturze strzałki) i tabelą wartości. Punkty zapisuje Worker
-w KV przy wejściach na stronę, najwyżej jeden na 3 godziny (kilka zapisów na dobę, w darmowym limicie), więc wykres
-zaczyna się w dniu wgrania nowej wersji Workera i jest tym gęstszy, im więcej wejść.
-
-Ustawienia z panelu trafiają do `data/admin.js`, a to, co panel zmienia, ma pierwszeństwo przed
-`js/config.js`. Pole nietknięte w panelu nadal pochodzi z `config.js`.
-
-**Logowanie: hasło + kod 2FA.** Strona statyczna nie może sama bezpiecznie sprawdzić hasła, więc sprawdza je
-darmowy Worker w Cloudflare (`worker/admin-api.js`, adres w stałej `WORKER` w `admin/admin.js`). Token GitHub leży
-tylko w sekretach Cloudflare, nie w przeglądarce. Wejście wymaga hasła i kodu z aplikacji na telefonie, są limity
-błędnych prób, sesja trwa 20 minut (10 minut bezczynności), a serwer jeszcze raz waliduje każdy zapis. Instalacja
-i zarządzanie hasłem: [`worker/README.md`](../worker/README.md). Sekrety (hasło, klucz sesji, klucz 2FA) wygenerujesz na
-`https://369shoter.github.io/admin/setup.html` (działa lokalnie w przeglądarce, niczego nie wysyła).
-
-Pozostałe zabezpieczenia:
-
-- Ścisła polityka CSP: tylko własne skrypty, żadnych obcych bibliotek, żadnego `innerHTML`, a połączenia
-  wyłącznie z tym jednym Workerem (nie z GitHubem ani z żadną inną domeną).
-- Panel nie da się wyświetlić w ramce (ochrona przed podszywaniem się) i ma `noindex`.
-- Strona publiczna nie ufa zapisanym ustawieniom: przyjmuje tylko znane pola, ogranicza długości
-  i akceptuje wyłącznie adresy `https` (wpisy typu `javascript:` są ignorowane).
-
-**Uczciwe ograniczenie:** token GitHub w Cloudflare ma prawo zapisu do całego repozytorium (GitHub nie pozwala
-ograniczyć go do jednego pliku), więc kto przejmie konto Cloudflare, mógłby zmienić kod strony. Zmiany widać w historii
-i cofnie się je jednym kliknięciem. Konto Cloudflare zabezpiecz 2FA (albo 2FA na koncie Google, jeśli logujesz się
-przez Google). Mocniejsza wersja to osobne repozytorium wyłącznie na dane panelu. Gdyby panel przestał działać,
-wszystko można nadal zmienić ręcznie w `js/config.js` na GitHubie.
 
 ## Wygoda na telefonie
 
@@ -182,7 +142,7 @@ Strona jest projektowana głównie pod telefony (większość osób wchodzi z li
 
 Zmierzone Lighthouse'em (telefon, wolne łącze 4G): wydajność 83 -> 91, dostępność 100, dobre praktyki 100, SEO 100;
 waga strony 435 -> 394 KiB, najdłuższe „największe wyrenderowanie” (LCP) 4,4 -> 3,3 s. Dodatkowo `axe-core` nie znajduje
-naruszeń dostępności (strona, otwarty odtwarzacz i ekran logowania panelu), każdy element ma widoczny fokus z klawiatury,
+naruszeń dostępności (strona i otwarty odtwarzacz), każdy element ma widoczny fokus z klawiatury,
 a najsłabszy kontrast tekstu (szary na ciemnym tle) to 6,6:1, czyli ponad wymagane 4,5:1.
 
 Co zmieniło się w plikach:
@@ -227,7 +187,7 @@ Każdy efekt jest osobnym kawałkiem kodu, więc jeśli któryś Ci się nie spo
 | Pasek „Do 5K obserwujących brakuje…” pod statystykami (wypełnia się z odliczaniem liczby, ma połysk płynący po nim bez przerwy i pulsującą kropkę na końcu; cel sam przeskakuje na kolejny próg: 7,5K, 10K, 15K, 25K, 50K…) | `milestone: false` w `js/config.js`; całkiem: blok `#milestone` w `index.html`, funkcja `milestone` w `js/main.js` i reguły `.milestone*` w `css/style.css`. Samo światło i pulsowanie: `.milestone-fill::after` i `.milestone-tip::before` |
 | Świętowanie progu: przez dobę po przekroczeniu progu (np. 7,5K) pasek pokazuje „Jest 7,5K obserwujących! Dzięki 💚”, jest pełny, a z jego końca strzela konfetti (raz na wizytę, bez konfetti przy ograniczonym ruchu w systemie). Moment przekroczenia bierze z historii obserwujących (pole `fh`, 9 dni wstecz) | gałąź `if (party)` w funkcji `milestone` w `js/main.js` (bez niej pasek od razu pokazuje kolejny próg); samo konfetti: funkcja `confetti` i reguły `.confetti` w `css/style.css` |
 | Zielony przycisk „Obserwuj” w odtwarzaczu (link do profilu TikTok z `config.js`; obok „Otwórz” i kopiowanie linku, wszystko w jednym rzędzie pod filmem: przy wąskim filmie „Otwórz” to sama strzałka) | element `#player-follow` w `index.html`; wygląd: reguły `.player-actions` i `@container` przy odtwarzaczu w `css/style.css` |
-| Sekcja „Kontakt” nad stopką („Współpraca albo pytania? Napisz do mnie na Discordzie.”, nick z przyciskiem „Skopiuj nick”) i link „Kontakt” w menu. Nick ten sam co w kafelku Discord (`discord.username` w `js/config.js` albo w panelu admina); bez nicku obie rzeczy się chowają | sekcja `#kontakt` i link `#nav-contact` w `index.html`, funkcja `contact` w `js/main.js` i reguły `.contact*` w `css/style.css` |
+| Sekcja „Kontakt” nad stopką („Współpraca albo pytania? Napisz do mnie na Discordzie.”, nick z przyciskiem „Skopiuj nick”) i link „Kontakt” w menu. Nick ten sam co w kafelku Discord (`discord.username` w `js/config.js`); bez nicku obie rzeczy się chowają | sekcja `#kontakt` i link `#nav-contact` w `index.html`, funkcja `contact` w `js/main.js` i reguły `.contact*` w `css/style.css` |
 | Rozmyty podgląd okładek przed załadowaniem | reguły `.vcard-media::before` i `.vcard-media img` (opacity) w `css/style.css`; skrypt `scripts/update_tiktok.py` może dalej zapisywać `lqip` w danych, nic to nie psuje |
 
 ## Animacje i ustawienie systemu „ogranicz ruch”
@@ -284,10 +244,8 @@ css/style.css                    wygląd (strona jest zawsze ciemna)
 js/config.js                     Twoje dane (linki, liczba filmów, starsze filmy)
 js/main.js                       działanie (odtwarzacz, karuzela, kopiowanie nicku)
 data/tiktok.js                   dane z TikToka (generowane automatycznie)
-data/admin.js                    ustawienia zapisane przez panel admina
-admin/                           panel admina (index.html, admin.js, admin.css) i generator sekretów (setup.html)
-worker/                          serwer hasła dla panelu w Cloudflare (admin-api.js) i instrukcja
-scripts/update_tiktok.py         pobieranie danych z TikToka (także dla filmów dodanych w panelu)
+worker/                          Worker w Cloudflare (admin-api.js) i instrukcja
+scripts/update_tiktok.py         pobieranie danych z TikToka
 scripts/inject_seo.py            dane o filmach dla Google (schema.org), dopisywane przy publikacji
 scripts/make_previews.py         obrazy podglądu linków do klipów (assets/og/NUMER.jpg), robione przy publikacji
 scripts/make_share_pages.py      strony k/NUMER/ z podglądem do udostępniania klipów, robione przy publikacji
