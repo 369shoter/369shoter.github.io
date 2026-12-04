@@ -255,6 +255,30 @@
     });
   })();
 
+  /* ---------- Kontakt: nick na Discordzie z przyciskiem "Skopiuj nick" ----------
+     Nick ten sam co w kafelku Discord (config.js -> discord.username albo panel admina). Bez nicku chowamy sekcje i link w menu. */
+  (function contact() {
+    const section = $("#kontakt");
+    if (!section) return;
+    if (!discord.username) {
+      section.hidden = true;
+      const navLink = $("#nav-contact");
+      if (navLink) navLink.hidden = true;
+      return;
+    }
+    $("#contact-handle").textContent = discord.username;
+    const btn = $("#contact-copy");
+    const label = $("#contact-copy-label");
+    let timer;
+    btn.addEventListener("click", async () => {
+      const done = await copyText(discord.username);
+      label.textContent = done ? "Skopiowano" : "Nie udało się";
+      btn.classList.toggle("is-done", done);
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = "Skopiuj nick"; btn.classList.remove("is-done"); }, 2000);
+    });
+  })();
+
   /* ---------- Filmy: laczymy liste z config.js z danymi z TikToka ---------- */
   const freshData = await freshPromise;
   const D = mergeLive(STATIC_DATA, freshData);
@@ -1228,6 +1252,8 @@
     mark("#discord-copy, #discord.is-copy", "discord-kopiuj-nick", "Discord (skopiowanie nicku)");
     mark("#discord-hit", "discord-zaproszenie", "Discord (zaproszenie na serwer)");
     mark("#partner-link", "partner", "Strona streamera (blok na dole)");
+    mark("#contact-copy", "kontakt-kopiuj-nick", "Kontakt: skopiowanie nicku Discord");
+    mark("#nav-contact", "menu-kontakt", "Menu: Kontakt");
     mark("#weekly-play, #weekly-media .vcard-media", "klip-tygodnia-odtworz", "Klip tygodnia: odtworzenie");
     mark("#weekly-tiktok", "klip-tygodnia-tiktok", "Klip tygodnia: TikTok");
     mark(".wpast", "klip-tygodnia-archiwum", "Klip tygodnia: poprzednie tygodnie");

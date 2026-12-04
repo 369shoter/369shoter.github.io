@@ -694,6 +694,29 @@ a.tile:active { transform: scale(.985); }
   .player-bar { container-type: normal; }
 }
 
+/* ---------- Kontakt (nad stopka, main.js -> contact) ---------- */
+.contact { padding-bottom: clamp(56px, 8vw, 104px); }
+.contact[hidden], .nav a[hidden] { display: none; }
+.contact-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
+  padding: clamp(22px, 3.4vw, 40px); border-radius: calc(var(--r-card) + 8px); border: 1px solid var(--line);
+  background: var(--bg-elev); /* zapas dla przegladarek bez color-mix */
+  background: radial-gradient(60% 140% at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 62%), var(--bg-elev);
+}
+.contact-text { min-width: 0; }
+.contact-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-ink); font: 800 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+.contact-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.contact-title { margin-top: 14px; font: 900 clamp(30px, 4.6vw, 56px)/.92 var(--font-display); text-transform: uppercase; letter-spacing: -.005em; }
+.contact-note { margin-top: 12px; color: var(--muted); font-size: clamp(15px, 1.7vw, 18px); }
+.contact-action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.contact-handle { display: inline-flex; align-items: center; gap: 10px; font: 700 clamp(18px, 2vw, 22px)/1 var(--font-body); }
+.contact-handle .icon { font-size: 1.3em; color: var(--accent-ink); }
+#contact-copy.is-done { background: var(--text); color: var(--bg); }
+@media (max-width: 599px) {
+  .contact-action { width: 100%; }
+  .contact-action .btn { flex: 1 1 auto; }
+}
+
 /* ---------- Stopka ---------- */
 .footer { border-top: 1px solid var(--line); padding: 40px 0 calc(48px + env(safe-area-inset-bottom)); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }

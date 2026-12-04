@@ -134,6 +134,7 @@
         <a href="#linki">Znajdź mnie</a>
         <a href="#filmy">Top filmy</a>
         <a href="#najnowsze">Najnowsze</a>
+        <a href="#kontakt" id="nav-contact">Kontakt</a>
       </nav>
 
       <div class="header-socials">
@@ -297,6 +298,24 @@
           <span class="partner-name" id="partner-name">tsxnine.pl</span>
           <span class="partner-note" id="partner-note">Streamer na Kicku. Transmisje i wszystkie linki w jednym miejscu.</span>
         </a>
+      </div>
+    </section>
+
+    <!-- Kontakt: nick na Discordzie do skopiowania (ten sam co w kafelku Discord: config.js -> discord.username albo panel admina).
+         Bez nicku sekcja i link "Kontakt" w menu sie chowaja (main.js -> contact). -->
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card" data-reveal>
+          <div class="contact-text">
+            <p class="contact-kicker">Kontakt</p>
+            <h2 class="contact-title" id="contact-title">Współpraca albo pytania?</h2>
+            <p class="contact-note">Napisz do mnie na Discordzie.</p>
+          </div>
+          <div class="contact-action">
+            <p class="contact-handle"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg><span id="contact-handle">tymon3kk</span></p>
+            <button class="btn btn-primary" id="contact-copy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="contact-copy-label" aria-live="polite">Skopiuj nick</span></button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
