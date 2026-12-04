@@ -20,8 +20,7 @@ Strona z linkami i najlepszymi klipami z CS2 kanału [369_shoter](https://www.ti
 
 ## Zmiany
 
-- **Panel admina:** [369shoter.github.io/admin](https://369shoter.github.io/admin/) (hasło + kod 2FA).
-- **Ręcznie:** prawie wszystko jest w [`js/config.js`](js/config.js).
+- **Ustawienia:** prawie wszystko jest w [`js/config.js`](js/config.js).
 - **Ręczna publikacja:** Actions → Publikacja strony → Run workflow.
 
 ## Struktura
@@ -29,15 +28,14 @@ Strona z linkami i najlepszymi klipami z CS2 kanału [369_shoter](https://www.ti
 ```
 index.html, css/, js/    strona
 js/config.js             ustawienia
-data/                    dane z TikToka i z panelu (generowane)
-admin/                   panel admina
+data/                    dane z TikToka (generowane)
 worker/                  Worker w Cloudflare
 scripts/                 skrypty uruchamiane przy publikacji
 ```
 
 ## Więcej
 
-- [Szczegóły](docs/szczegoly.md): odświeżanie danych, Google, panel admina, efekty i jak je wyłączyć
+- [Szczegóły](docs/szczegoly.md): odświeżanie danych, Google, efekty i jak je wyłączyć
 - [Worker](worker/README.md): instalacja i konfiguracja
 
 Czcionki: Big Shoulders Display i Geist (SIL OFL). Ikony: Simple Icons (CC0), Phosphor Icons (MIT).
